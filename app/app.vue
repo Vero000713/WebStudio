@@ -282,7 +282,7 @@ onUnmounted(() => {
             <h3>LUMENFORM 折光</h3>
             <p>玻璃灯具与空间照明展示 · 原创演示</p>
             <p>
-              让客户在一页内了解三款玻璃灯具、比较光色与亮度，并把选中的灯具带入项目咨询清单。
+              以酒吧空间摄影呈现照明方案，依次展开吊灯、台灯与壁灯的材质和使用场景，并提供选型咨询。
             </p>
             <div class="actions">
               <button class="pill" @click="openPreview(lumenform)">
