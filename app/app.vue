@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const enterprise = "/demos/enterprise/index.html";
 const velora = "/demos/velora/index.html";
+const lumenform = "/demos/lumenform/index.html";
 const demo = ref(enterprise);
 const preview = ref<HTMLDialogElement>(),
   requestBox = ref<HTMLDialogElement>();
@@ -265,6 +266,32 @@ onUnmounted(() => {
             </div>
           </div>
         </article>
+        <article
+          v-if="filter === '全部案例' || filter === '品牌展示'"
+          class="velora-case"
+        >
+          <button class="cover" @click="openPreview(lumenform)">
+            <img
+              src="/lumenform-cover.webp"
+              alt="折光玻璃灯具展厅首页"
+              loading="lazy"
+            />
+          </button>
+          <div class="summary">
+            <small>LIGHTING DESIGN / CONCEPT</small>
+            <h3>LUMENFORM 折光</h3>
+            <p>玻璃灯具与空间照明展示 · 原创演示</p>
+            <p>
+              让客户在一页内了解三款玻璃灯具、比较光色与亮度，并把选中的灯具带入项目咨询清单。
+            </p>
+            <div class="actions">
+              <button class="pill" @click="openPreview(lumenform)">
+                体验折光 ↗
+              </button>
+              <button @click="share(lumenform)">复制链接</button>
+            </div>
+          </div>
+        </article>
       </section>
       <section id="services" class="reveal">
         <small>02　/　EXPERTISE</small>
@@ -325,10 +352,18 @@ onUnmounted(() => {
           </button>
         </div>
         <a :href="demo" target="_blank" rel="noopener">全屏 ↗</a
-        ><button @click="share()">分享</button
+        ><button @click="share(demo)">分享</button
         ><button
           class="blue"
-          @click="brief(demo === velora ? 'VELORA 维洛拉' : true)"
+          @click="
+            brief(
+              demo === lumenform
+                ? 'LUMENFORM 折光'
+                : demo === velora
+                  ? 'VELORA 维洛拉'
+                  : true,
+            )
+          "
         >
           定制同款
         </button>
