@@ -1,294 +1,189 @@
 <!doctype html>
 <html lang="zh-CN">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>衡川精工 · HENGCHUAN</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      margin: 0;
-      color: #0a2344;
-      font:
-        16px/1.75 Arial,
-        "Microsoft Yahei",
-        sans-serif;
-    }
-    header,
-    section,
-    footer {
-      padding: 6vw 8%;
-    }
-    header,
-    nav,
-    footer,
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-    }
-    header {
-      padding-block: 18px;
-      font-size: 14px;
-    }
-    b {
-      font-size: 21px;
-    }
-    i {
-      background: #0053db;
-      color: white;
-      padding: 5px 10px;
-      margin-right: 10px;
-    }
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-    nav a:hover {
-      color: #05e;
-    }
-    button,
-    a.ct {
-      background: #0655da;
-      color: white;
-      padding: 12px 22px;
-      border: 0;
-      cursor: pointer;
-      font: inherit;
-      display: inline-block;
-    }
-    main {
-      background:
-        linear-gradient(90deg, #001c50b8, transparent),
-        url(plant.png) 56% center/cover;
-      color: white;
-      padding: 9vw 8%;
-    }
-    h1 {
-      font-size: clamp(36px, 5vw, 86px);
-      line-height: 1.22;
-      margin: 20px 0;
-    }
-    main a.ct {
-      background: white;
-      color: #0341a9;
-      margin-top: 22px;
-    }
-    small {
-      letter-spacing: 3px;
-      font-weight: bold;
-    }
-    section small {
-      color: #0053db;
-    }
-    h2 {
-      font-size: 34px;
-      margin: 8px 0 30px;
-    }
-    .stats {
-      padding: 32px 8%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      text-align: center;
-      border-bottom: 1px solid #ddd;
-    }
-    .stats b {
-      display: block;
-      font-size: clamp(25px, 3vw, 46px);
-      color: #0454cb;
-    }
-    .stats div + div {
-      border-left: 1px solid #ddd;
-    }
-    button {
-      background: #edf4ff;
-      color: #0341a9;
-    }
-    button.active,
-    button:hover {
-      background: #0655da;
-      color: white;
-    }
-    .row {
-      background: #f3f7fd;
-      padding: 4%;
-      margin-top: 20px;
-    }
-    .row div {
-      width: 54%;
-    }
-    svg {
-      width: 40%;
-    }
-    #process,
-    footer {
-      background: #072d68;
-      color: white;
-    }
-    details {
-      border-top: 1px solid #acbfdc;
-      padding: 20px 0;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-    }
-    footer {
-      font-size: 14px;
-    }
-    @media (max-width: 760px) {
-      nav {
-        display: none;
-      }
-      section,
-      main {
-        padding: 54px 6%;
-      }
-      header {
-        padding: 12px 5%;
-      }
-      header b {
-        font-size: 17px;
-      }
-      .row,
-      footer {
-        display: block;
-      }
-      .row div,
-      svg {
-        width: 100%;
-      }
-      .stats {
-        grid-template-columns: 1fr 1fr;
-        gap: 18px 0;
-        font-size: 13px;
-      }
-      .stats div:nth-child(3) {
-        border: 0;
-      }
-      button,
-      a.ct {
-        padding: 10px;
-        font-size: 14px;
-      }
-      main {
-        background-position: 45% center;
-      }
-    }
-  </style>
-  <header>
-    <b><i>H</i>衡川精工</b>
-    <nav>
-      <a href="#about">集团概况</a><a href="#products">产品中心</a
-      ><a href="#process">制造流程</a>
-    </nav>
-    <a class="ct" href="#faq">合作咨询 ↗</a>
-  </header>
-  <main>
-    <small>HENGCHUAN PRECISION</small>
-    <h1>精密传动<br />连接制造的未来</h1>
-    <p>为自动化产线提供直线运动与定位解决方案</p>
-    <a class="ct" href="#products">探索产品中心　→</a>
-  </main>
-  <div class="stats">
-    <div><b>18 年</b>传动技术积累</div>
-    <div><b>32,000 ㎡</b>生产基地</div>
-    <div><b>120 台</b>精密加工设备</div>
-    <div><b>26 个</b>服务地区</div>
-  </div>
-  <section id="about">
-    <small>01 / ABOUT</small>
-    <h2>从一根导轨到整线协同</h2>
-    衡川精工专注于直线传动部件的设计、加工与装配。我们根据设备行程、负载与工作节拍，为电子装配、包装和工业检测产线匹配运动单元。
-  </section>
-  <section id="products">
-    <small>02 / PRODUCTS</small>
-    <h2>产品中心</h2>
-    <div id="tabs">
-      <button>直线导轨</button> <button>滚珠丝杆</button>
-      <button>线性模组</button>
-    </div>
-    <div class="row">
-      <svg viewBox="0 0 360 180" aria-hidden="true">
-        <defs>
-          <linearGradient id="steel" x2="0" y2="1">
-            <stop stop-color="#647990" />
-            <stop offset=".35" stop-color="white" />
-            <stop offset="1" stop-color="#52677f" />
-          </linearGradient>
-        </defs>
-        <g transform="rotate(-17 180 90)" id="drawing"></g>
-      </svg>
-      <div aria-live="polite">
-        <small id="model"></small>
-        <h2 id="nameplate"></h2>
-        <p id="desc"></p>
-        <a href="#faq" class="ct">查看选型须知 ↓</a>
-      </div>
-    </div>
-  </section>
-  <section id="process">
-    <small style="color: #91c7ff">03 / PROCESS</small>
-    <h2>制造流程</h2>
-    01　图纸评估　→　02　精密加工　→　03　装配检测　→　04　出厂交付
-  </section>
-  <section id="faq">
-    <small>04 / SUPPORT</small>
-    <h2>合作咨询</h2>
-    <details open>
-      <summary>选型需要提供什么资料？</summary>
-      请准备设备用途、安装尺寸、有效行程、运行速度与最大负载。非标件请附装配图及公差要求。
-    </details>
-    <details>
-      <summary>能否先打样再批量生产？</summary>
-      可以。样件通过装机测试后，再确认量产图纸和交付排期。
-    </details>
-    <details>
-      <summary>验收时如何确认产品精度？</summary>
-      按双方约定的技术图纸核对关键尺寸，并查看对应批次的检测记录。
-    </details>
-  </section>
-  <footer>
-    衡川精工 · WebStudio 虚构品牌演示，数据仅供展示 <a href="#">回到顶部 ↑</a>
-  </footer>
-  <script>
-    const buttons = [...document.querySelectorAll("button")];
-    buttons.forEach(
-      (button, i) =>
-        (button.onclick = () => {
-          buttons.forEach((b) => b.classList.toggle("active", b === button));
-          model.textContent = ["HG · 25", "BS · 32", "LM · 80"][i];
-          nameplate.textContent = button.textContent;
-          desc.textContent = [
-            "双列滑块导向，适合连续搬运和机床工作台。导轨宽度 25 mm。",
-            "旋转运动转化为直线进给，适合精密定位平台。公称直径 32 mm。",
-            "集成导向与驱动，适合检测及分拣设备。模组宽度 80 mm。",
-          ][i];
-          drawing.innerHTML =
-            '<rect x="12" y="72" width="336" height="36" rx="' +
-            [2, 16, 4][i] +
-            '" fill="url(#steel)"/>' +
-            Array.from({ length: 17 }, (_, n) =>
-              i === 1
-                ? '<path d="M' +
-                  (20 + n * 19) +
-                  ' 72l12 36" stroke="#536378" stroke-width="3"/>'
-                : '<circle cx="' +
-                  (20 + n * 19) +
-                  '" cy="90" r="3" fill="#344b68"/>',
-            ).join("") +
-            '<rect x="120" y="52" width="120" height="76" fill="#0854bd" rx="6"/><rect x="130" y="52" width="100" height="76" fill="url(#steel)"/>' +
-            (i === 2
-              ? '<rect x="5" y="57" width="70" height="66" fill="#132d4e"/>'
-              : "");
-        }),
-    );
-    buttons[0].click();
-  </script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>衡川精工 · HENGCHUAN PRECISION</title>
+    <link rel="stylesheet" href="hc.css" />
+    <script defer src="hc.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#" class="brand"
+        ><svg viewBox="0 0 45 32" width="38" fill="#ff5a19">
+          <path d="M9 1H21L17 12H26L30 1H42L32 31H20L24 20H15L11 31H0Z" /></svg
+        >衡川精工</a
+      >
+      <nav>
+        <a href="#products">产品中心</a><a href="#application">行业应用</a
+        ><a href="#about">关于衡川</a><a href="#process">制造流程</a>
+      </nav>
+      <a href="#faq" class="outline">技术支持　↗</a>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          id="visual"
+          src="screw.webp"
+          fetchpriority="high"
+          alt="滚珠丝杆特写"
+        />
+        <div class="lead">
+          <small id="label">HENGCHUAN PRECISION</small>
+          <h1>精密传动<br />始于微米<span>。</span></h1>
+          <p id="caption">为自动化设备打造高精度直线运动系统</p>
+          <a class="cta" href="#products">探索产品　 ↗</a>
+        </div>
+        <div class="control">
+          <div><strong id="current">01</strong><i></i>03</div>
+          <div>
+            <button aria-label="上一张">←</button
+            ><button aria-label="下一张">→</button>
+          </div>
+        </div>
+      </section>
+      <section class="pad" id="products">
+        <small>PRODUCTS</small>
+        <h2>让每一次移动，<br />都准确抵达。</h2>
+        <div id="tabs">
+          <button>直线导轨</button><button>滚珠丝杆</button
+          ><button>线性模组</button>
+        </div>
+        <div class="display">
+          <div class="shot">
+            <img alt="直线导轨" src="rail.webp" id="photo" /><button
+              id="zoom"
+              aria-pressed="false"
+            >
+              ＋ 放大细节
+            </button>
+          </div>
+          <div class="info" aria-live="polite">
+            <small id="model"></small>
+            <h3 id="product"></h3>
+            <p id="description"></p>
+            <dl></dl>
+            <button id="compare">全系列参数对比　＋</button>
+          </div>
+        </div>
+        <dialog>
+          <form method="dialog"><button aria-label="关闭">×</button></form>
+          <h3>系列对比</h3>
+          <table></table>
+          <p>演示参数仅供浏览，实际选型请以工程图纸为准。</p>
+        </dialog>
+      </section>
+      <section id="application">
+        <div class="scene">
+          <img src="robot.webp" loading="lazy" alt="自动化生产线机械臂" />
+          <div>
+            <small>APPLICATIONS</small>
+            <h2>深入产线现场。</h2>
+          </div>
+        </div>
+        <div class="uses">
+          <details open>
+            <summary>01　电子装配</summary>
+            <p>
+              在连续取放工位，LM
+              系列将电机与导向单元集成在同一轴线上。安装时只需预留固定面和走线空间，便于整线换型。
+            </p>
+          </details>
+          <details>
+            <summary>02　光学检测</summary>
+            <p>
+              相机沿 HG 导轨扫描工件表面，配合 BS
+              丝杆逐点进给。选型时优先核对行程、相机重量和重复定位精度。
+            </p>
+          </details>
+          <details>
+            <summary>03　智能包装</summary>
+            <p>
+              模组带动夹具在输送带和装箱工位间往返。根据每分钟装箱数和单次搬运距离匹配速度，按现场粉尘情况配置防护罩。
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="pad" id="about">
+        <small>ABOUT HENGCHUAN</small>
+        <h2>从一根导轨，<br />到整条生产线。</h2>
+        <p>
+          衡川精工从直线传动部件起步，专注于精密磨削、运动单元装配和整机测试。工程师从图纸评估阶段参与项目，把负载、行程和节拍转化成可以验证的选型方案。
+        </p>
+        <div class="stats">
+          <div><b>18</b> 年<br />精密制造经验</div>
+          <div><b>32,000</b> ㎡<br />生产基地</div>
+          <div><b>120</b> 台<br />精密加工设备</div>
+          <div><b>26</b> 个<br />服务地区</div>
+        </div>
+        <img
+          class="factory"
+          src="building.webp"
+          alt="衡川精工制造基地建筑示意"
+          loading="lazy"
+        />
+      </section>
+      <section class="pad" id="process">
+        <small>MANUFACTURING</small>
+        <h2>一件产品的诞生。</h2>
+        <div class="steps">
+          <article>
+            <b>01</b>
+            <h3>图纸评估</h3>
+            核对安装基准、负载方向和运行节拍，明确验收公差。
+          </article>
+          <article>
+            <b>02</b>
+            <h3>精密加工</h3>
+            按工艺单完成成形与磨削，逐道记录关键尺寸。
+          </article>
+          <article>
+            <b>03</b>
+            <h3>装配调校</h3>
+            匹配滚动体与导向部件，测试全行程运行阻力。
+          </article>
+          <article>
+            <b>04</b>
+            <h3>出厂验证</h3>
+            复测定位精度，随批次交付检验记录与安装说明。
+          </article>
+        </div>
+      </section>
+      <section class="pad" id="faq">
+        <small>SUPPORT</small>
+        <h2>技术支持。</h2>
+        <details>
+          <summary>第一次选型，需要哪些资料？</summary>
+          <p>
+            请提供安装图纸、有效行程、负载方向、运行速度与定位要求。若有粉尘、湿度或洁净度要求，也请一并注明。
+          </p>
+        </details>
+        <details>
+          <summary>如何安排非标件打样？</summary>
+          <p>
+            先确认接口尺寸和验收标准，再加工首件。样件通过装机验证后，双方确认图纸版本和批量排期。
+          </p>
+        </details>
+        <details>
+          <summary>如何核对交付精度？</summary>
+          <p>
+            依据图纸版本与产品批次匹配检测记录，分别核对安装尺寸、运行平行度和重复定位结果。
+          </p>
+        </details>
+        <button class="cta" id="consult">生成选型咨询单　↗</button>
+      </section>
+      <dialog id="inquiry">
+        <form method="dialog"><button aria-label="关闭">×</button></form>
+        <h3>选型咨询单</h3>
+        <p>根据当前产品生成。补充信息后即可复制，演示站不会发送数据。</p>
+        <textarea aria-label="咨询内容" rows="7"></textarea
+        ><button class="cta" id="copy">复制咨询单</button>
+      </dialog>
+    </main>
+    <footer>
+      衡川精工　/　WebStudio 虚构品牌演示，图像与参数仅作展示<a href="#"
+        >回到顶部 ↑</a
+      >
+    </footer>
+  </body>
 </html>

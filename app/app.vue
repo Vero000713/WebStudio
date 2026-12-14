@@ -61,41 +61,117 @@ function generate() {
     .filter(Boolean)
     .join("\n");
 }
+const frames = [
+  ["cover", "品牌首页"],
+  ["detail", "产品选型"],
+  ["line", "应用场景"],
+];
+const frame = ref(0),
+  menu = ref(false);
+const services = [
+  [
+    "视觉设计",
+    "Design",
+    "从品牌气质和客户群体出发，确定色彩、字体、影像风格和页面节奏。先看关键页面效果，再完善全站细节。",
+    "首页视觉 / 品牌规范 / 移动端设计",
+  ],
+  [
+    "交互开发",
+    "Development",
+    "把图纸和产品资料转化成可切换的型号、可对比的参数与可复制的询价单。按不同屏幕设计交互。",
+    "响应式布局 / 动效 / 产品展示",
+  ],
+  [
+    "发布维护",
+    "Launch",
+    "检查手机与桌面显示、图片加载和链接，配置网页摘要、域名和 HTTPS，交付源码与更新说明。",
+    "部署上线 / 搜索优化 / 更新支持",
+  ],
+];
+const selected = ref(0);
+const hero = ref<HTMLElement>();
+let observer: IntersectionObserver;
+function scrollArt() {
+  if (!hero.value || matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return;
+  const progress = Math.min(
+    1,
+    Math.max(0, window.scrollY / hero.value.offsetHeight),
+  );
+  hero.value.style.setProperty("--s", String(progress));
+}
+onMounted(() => {
+  window.addEventListener("scroll", scrollArt, { passive: true });
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("show");
+          observer.unobserve(e.target);
+        }
+      }),
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  }
+});
+onUnmounted(() => {
+  observer?.disconnect();
+  window.removeEventListener("scroll", scrollArt);
+});
 </script>
 <template>
   <div id="home">
-    <header>
-      <a class="logo" href="#home"
-        ><svg width="39" height="32" viewBox="0 0 40 32" fill="#304fff">
-          <path d="M0 3h9l6 16L21 3h8L19 29h-8zM31 3h9L30 29h-9z" /></svg
-        >WebStudio</a
-      >
-      <nav>
-        <a href="#work">案例展示</a><a href="#services">服务内容</a
-        ><a href="#about">关于工作室</a>
-      </nav>
-      <button class="black" @click="brief()">定制咨询　↗</button>
-    </header>
-    <main>
-      <section class="hero">
+    <div class="mountains" ref="hero">
+      <header>
+        <a class="logo" href="#home"
+          ><svg viewBox="0 0 44 32" width="37" fill="currentColor">
+            <path
+              d="M0 3h9l7 17 5-12 4 11-5 11H12zm19 0h9l5 12-5 11zM35 3h9l-8 18-5-11z"
+            /></svg
+          >WebStudio</a
+        >
+        <nav :class="{ expanded: menu }" @click="menu = false">
+          <a href="#work">精选案例</a><a href="#services">服务内容</a
+          ><a href="#about">关于我们</a>
+        </nav>
+        <button class="pill" @click="brief()">定制咨询　↗</button>
+        <button
+          class="menu"
+          aria-label="切换导航"
+          :aria-expanded="menu"
+          @click="menu = !menu"
+        >
+          {{ menu ? "×" : "☰" }}
+        </button>
+      </header>
+      <div class="billboard">
         <div class="intro">
-          <small><em></em> 独立设计工作室　 /　 OPEN FOR WORK</small>
-          <h1>为品牌打造<br />独特的网站<span>。</span></h1>
-          <p>从视觉设计到前端开发，定制适合你业务的数字体验。</p>
-          <div class="actions">
-            <a class="blue" href="#work">浏览案例　↓</a
-            ><button class="link" @click="brief()">聊聊需求　↗</button>
+          <small><i></i> 独立网站设计与开发工作室</small>
+          <h1>Web<em>Studio</em></h1>
+          <p>让你的品牌，拥有独特的线上表达。</p>
+          <button class="pill" @click="openPreview">
+            体验案例 <span>↗</span>
+          </button>
+          <a href="#work">项目详情　↓</a>
+        </div>
+        <button class="rig" @click="openPreview" aria-label="打开衡川精工预览">
+          <div class="laptop">
+            <img src="/cover.webp" alt="衡川精工电脑端首页" />
           </div>
-        </div>
-        <div class="art">
-          <img src="/knot.webp" alt="" fetchpriority="high" /><code
-            >FIG. 01　—　CONTINUUM</code
-          >
-        </div>
-      </section>
+          <div class="mobile"><img src="/phone.webp" alt="手机端首页" /></div>
+        </button>
+      </div>
+      <div class="credit">
+        <a href="#work">↓　SCROLL</a><span>01　/　衡川精工</span>
+      </div>
+    </div>
+    <main>
       <section id="work">
-        <div class="bar">
-          <h2>精选案例 <sup>01</sup></h2>
+        <div class="bar reveal">
+          <div>
+            <small>01　/　SELECTED WORK</small>
+            <h2>精选案例</h2>
+          </div>
           <div class="filters">
             <button
               v-for="f in ['全部案例', '企业官网', '我的收藏']"
@@ -107,21 +183,35 @@ function generate() {
             </button>
           </div>
         </div>
-        <article v-if="shown">
-          <button
-            class="cover"
-            aria-label="打开衡川精工预览"
-            @click="openPreview"
-          >
-            <img src="/cover.webp" alt="衡川精工官网首页" /><span>↗</span>
-          </button>
+        <article v-if="shown" class="reveal">
+          <div class="gallery">
+            <button class="cover" @click="openPreview">
+              <img
+                :key="frame"
+                :src="'/' + frames[frame]![0] + '.webp'"
+                :alt="'预览' + frames[frame]![1]"
+              />
+            </button>
+            <div class="switch">
+              <button
+                v-for="(f, n) in frames"
+                :key="n"
+                :aria-pressed="frame === n"
+                @click="frame = n"
+              >
+                {{ f[1] }}
+              </button>
+            </div>
+          </div>
           <div class="summary">
-            <small>01　/　MANUFACTURING</small>
+            <small>MANUFACTURING　 /　 CONCEPT</small>
             <h3>衡川精工</h3>
             <p>制造业企业官网 · 原创演示</p>
-            <p>从工厂形象到产品选型，让采购方快速找到适用的传动部件。</p>
+            <p>
+              从一颗丝杆的微距特写，到整条自动化产线。用交互式产品目录，串起选型、参数对比和咨询。
+            </p>
             <div class="actions">
-              <button class="black" @click="openPreview">在线体验 ↗</button
+              <button class="pill" @click="openPreview">在线体验 ↗</button
               ><button @click="favorite" :aria-pressed="starred">
                 {{ starred ? "♥ 已收藏" : "♡ 收藏" }}</button
               ><button @click="share">复制链接</button>
@@ -129,46 +219,56 @@ function generate() {
           </div>
         </article>
         <p v-else>
-          还没有收藏案例。<button class="link" @click="filter = '全部案例'">
+          还没有收藏案例。<button @click="filter = '全部案例'">
             查看全部 →
           </button>
         </p>
       </section>
-      <section id="services">
+      <section id="services" class="reveal">
+        <small>02　/　EXPERTISE</small>
         <h2>服务内容</h2>
-        <details
-          v-for="(item, i) in [
-            [
-              '网站视觉设计',
-              '结合你的品牌、图片和目标客户，设计首页视觉、栏目结构及手机端布局。',
-            ],
-            [
-              '响应式网站开发',
-              '实现产品筛选、内容展示和交互动画，适配手机、平板与桌面。',
-            ],
-            [
-              '上线与搜索优化',
-              '配置正式域名、页面摘要、结构化数据与网站地图，检查访问速度和收录条件。',
-            ],
-          ]"
-          :key="i"
-        >
-          <summary>
-            <small>0{{ i + 1 }}</small
-            >{{ item[0] }}
-          </summary>
-          <p>{{ item[1] }}</p>
-        </details>
+        <div class="service">
+          <div>
+            <button
+              v-for="(item, i) in services"
+              :key="i"
+              :aria-pressed="selected === i"
+              @click="selected = i"
+            >
+              {{ item[0] }} <em>{{ item[1] }}</em><span>↗</span>
+            </button>
+          </div>
+          <div class="card" :key="selected">
+            <img
+              :src="
+                [
+                  '/alps.webp',
+                  '/demos/enterprise/screw.webp',
+                  '/demos/enterprise/building.webp',
+                ][selected]
+              "
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <small>{{ services[selected]![3] }}</small>
+              <p>{{ services[selected]![2] }}</p>
+            </div>
+          </div>
+        </div>
       </section>
-      <section id="about">
-        <h2>关于 WebStudio</h2>
-        <p>
-          专注于企业官网和品牌网站的独立设计工作室。这里展示的是原创概念项目，你可以体验完整页面，再带着喜欢的案例和我聊定制。
-        </p>
-        <button class="blue" @click="brief()">整理我的需求　↗</button>
-      </section>
-      <footer>© WebStudio <a href="#home">回到顶部 ↑</a></footer>
     </main>
+    <section id="about">
+      <div class="reveal">
+        <small>03　/　ABOUT WEBSTUDIO</small>
+        <h2>聊聊你的下一个网站。</h2>
+        <p>
+          我们是专注于企业官网和品牌体验的独立工作室。<br />从一个想法、一份产品目录，或你喜欢的案例开始。
+        </p>
+        <button class="pill" @click="brief()">整理我的需求　↗</button>
+      </div>
+    </section>
+    <footer>© WebStudio <a href="#home">回到顶部 ↑</a></footer>
     <dialog ref="preview" class="preview">
       <div class="tools">
         <button @click="preview?.close()">← 返回</button>
