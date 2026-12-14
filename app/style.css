@@ -639,3 +639,4 @@ output {
     transition: none !important;
   }
 }
+.velora-case { margin-top: clamp(40px, 8vw, 104px); }

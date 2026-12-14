@@ -1,16 +1,19 @@
 <script setup lang="ts">
-const demo = "/demos/enterprise/index.html";
+const enterprise = "/demos/enterprise/index.html";
+const velora = "/demos/velora/index.html";
+const demo = ref(enterprise);
 const preview = ref<HTMLDialogElement>(),
   requestBox = ref<HTMLDialogElement>();
 const screen = ref(0),
   available = ref(0),
   starred = ref(false),
   filter = ref("全部案例");
-const shown = computed(() => filter.value !== "我的收藏" || starred.value);
+const shown = computed(() => filter.value === "全部案例" || filter.value === "企业官网" || (filter.value === "我的收藏" && starred.value));
 const deviceWidth = computed(() => [1440, 768, 390][screen.value]!);
 const scale = computed(() => Math.min(1, available.value / deviceWidth.value));
 const measure = () => (available.value = window.innerWidth - 24);
-function openPreview() {
+function openPreview(site = enterprise) {
+  demo.value = site;
   measure();
   screen.value = window.innerWidth < 650 ? 2 : 0;
   preview.value?.showModal();
@@ -32,8 +35,8 @@ const notice = ref(""),
   contact = ref(""),
   date = ref(""),
   result = ref("");
-function brief(fromCase = false) {
-  refName.value = fromCase ? "衡川精工 · 企业官网" : "";
+function brief(fromCase: boolean | string = false) {
+  refName.value = typeof fromCase === "string" ? fromCase : fromCase ? "衡川精工 · 企业官网" : "";
   result.value = "";
   requestBox.value?.showModal();
 }
@@ -46,8 +49,8 @@ async function copy(value: string) {
   }
   setTimeout(() => (notice.value = ""), 2000);
 }
-function share() {
-  copy(new URL(demo, location.origin).href);
+function share(site = enterprise) {
+  copy(new URL(site, location.origin).href);
 }
 function generate() {
   result.value = [
@@ -149,12 +152,12 @@ onUnmounted(() => {
           <small><i></i> 独立网站设计与开发工作室</small>
           <h1>Web<em>Studio</em></h1>
           <p>让你的品牌，拥有独特的线上表达。</p>
-          <button class="pill" @click="openPreview">
+          <button class="pill" @click="openPreview()">
             体验案例 <span>↗</span>
           </button>
           <a href="#work">项目详情　↓</a>
         </div>
-        <button class="rig" @click="openPreview" aria-label="打开衡川精工预览">
+        <button class="rig" @click="openPreview()" aria-label="打开衡川精工预览">
           <div class="laptop">
             <img src="/cover.webp" alt="衡川精工电脑端首页" />
           </div>
@@ -174,7 +177,7 @@ onUnmounted(() => {
           </div>
           <div class="filters">
             <button
-              v-for="f in ['全部案例', '企业官网', '我的收藏']"
+              v-for="f in ['全部案例', '企业官网', '品牌展示', '我的收藏']"
               :key="f"
               :aria-pressed="filter === f"
               @click="filter = f"
@@ -185,7 +188,7 @@ onUnmounted(() => {
         </div>
         <article v-if="shown" class="reveal">
           <div class="gallery">
-            <button class="cover" @click="openPreview">
+            <button class="cover" @click="openPreview()">
               <img
                 :key="frame"
                 :src="'/' + frames[frame]![0] + '.webp'"
@@ -211,18 +214,28 @@ onUnmounted(() => {
               从一颗丝杆的微距特写，到整条自动化产线。用交互式产品目录，串起选型、参数对比和咨询。
             </p>
             <div class="actions">
-              <button class="pill" @click="openPreview">在线体验 ↗</button
+              <button class="pill" @click="openPreview()">在线体验 ↗</button
               ><button @click="favorite" :aria-pressed="starred">
                 {{ starred ? "♥ 已收藏" : "♡ 收藏" }}</button
-              ><button @click="share">复制链接</button>
+              ><button @click="share()">复制链接</button>
             </div>
           </div>
         </article>
-        <p v-else>
+        <p v-if="filter === '我的收藏' && !starred">
           还没有收藏案例。<button @click="filter = '全部案例'">
             查看全部 →
           </button>
         </p>
+        <article v-if="filter === '全部案例' || filter === '品牌展示'" class="velora-case">
+          <button class="cover" @click="openPreview(velora)"><img src="/velora-cover.webp" alt="维洛拉护肤品牌官网首页" loading="lazy"></button>
+          <div class="summary">
+            <small>SKINCARE / CONCEPT</small>
+            <h3>VELORA 维洛拉</h3>
+            <p>护肤品牌展示官网 · 原创演示</p>
+            <p>以琥珀玻璃、天然石材和光影呈现品牌。客户可以看产品质地、点读成分笔记，并切换早晚护理流程。</p>
+            <div class="actions"><button class="pill" @click="openPreview(velora)">体验维洛拉 ↗</button><button @click="share(velora)">复制链接</button></div>
+          </div>
+        </article>
       </section>
       <section id="services" class="reveal">
         <small>02　/　EXPERTISE</small>
@@ -283,12 +296,12 @@ onUnmounted(() => {
           </button>
         </div>
         <a :href="demo" target="_blank" rel="noopener">全屏 ↗</a
-        ><button @click="share">分享</button
-        ><button class="blue" @click="brief(true)">定制同款</button>
+        ><button @click="share()">分享</button
+        ><button class="blue" @click="brief(demo === velora ? 'VELORA 维洛拉' : true)">定制同款</button>
       </div>
       <div class="stage">
         <iframe
-          title="衡川精工演示"
+          title="案例演示"
           :src="demo"
           loading="lazy"
           :style="{

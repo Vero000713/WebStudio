@@ -218,3 +218,7 @@ function focusDetail(e) {
 }
 $("#photo").onpointerdown = focusDetail;
 $("#photo").onpointermove = focusDetail;
+
+for (const link of all("[data-select]")) {
+  link.addEventListener("click", () => select(Number(link.dataset.select)));
+}

@@ -505,3 +505,10 @@ textarea {
     transition: none;
   }
 }
+
+.selection { background: #f1f2f4; }
+.selection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+.selection-grid article { background: white; border-radius: 16px; padding: clamp(18px, 3vw, 42px); }
+.selection-grid h3 { font-size: 26px; }
+.selection-grid a { display: inline-block; color: #a33704; border-bottom: 1px solid currentColor; }
+@media (max-width: 740px) { .selection-grid { grid-template-columns: 1fr; } }
